@@ -1,0 +1,361 @@
+{
+  "id": "core",
+  "versao": 1,
+  "descricao": "Campos comuns a TODOS os templates. O painel mostra estes campos sempre; cada template soma os seus próprios.",
+  "grupos": [
+    {
+      "id": "marca",
+      "rotulo": "Marca"
+    },
+    {
+      "id": "contato",
+      "rotulo": "Contato"
+    },
+    {
+      "id": "redes",
+      "rotulo": "Redes sociais"
+    },
+    {
+      "id": "seo",
+      "rotulo": "Google e rastreamento"
+    },
+    {
+      "id": "layout",
+      "rotulo": "Menu, seções e botões flutuantes"
+    },
+    {
+      "id": "aparencia",
+      "rotulo": "Modo claro e escuro"
+    }
+  ],
+  "campos": [
+    {
+      "chave": "marca.nome",
+      "rotulo": "Nome completo da empresa",
+      "tipo": "texto",
+      "grupo": "marca",
+      "obrigatorio": true,
+      "origem": {
+        "almeidasnet": "marca.completo",
+        "otica": "marca.nome"
+      }
+    },
+    {
+      "chave": "marca.nomeCurto",
+      "rotulo": "Nome curto",
+      "tipo": "texto",
+      "grupo": "marca",
+      "origem": {
+        "almeidasnet": "marca.curto",
+        "otica": "marca.nome"
+      }
+    },
+    {
+      "chave": "marca.slogan",
+      "rotulo": "Slogan",
+      "tipo": "texto",
+      "grupo": "marca",
+      "origem": {
+        "otica": "marca.slogan"
+      }
+    },
+    {
+      "chave": "marca.logo",
+      "rotulo": "Logo (fundo claro)",
+      "tipo": "imagem",
+      "grupo": "marca",
+      "dica": "PNG/WebP transparente",
+      "origem": {
+        "almeidasnet": "marca.logoColorido",
+        "otica": "marca.logo"
+      }
+    },
+    {
+      "chave": "marca.logoClaro",
+      "rotulo": "Logo (fundo escuro / rodapé)",
+      "tipo": "imagem",
+      "grupo": "marca",
+      "origem": {
+        "almeidasnet": "marca.logoClaro"
+      }
+    },
+    {
+      "chave": "marca.icone",
+      "rotulo": "Ícone da marca",
+      "tipo": "imagem",
+      "grupo": "marca",
+      "origem": {
+        "almeidasnet": "marca.marcaIcone"
+      }
+    },
+    {
+      "chave": "marca.favicon",
+      "rotulo": "Favicon",
+      "tipo": "imagem",
+      "grupo": "marca",
+      "origem": {
+        "almeidasnet": "marca.favicon",
+        "otica": "marca.favicon"
+      }
+    },
+    {
+      "chave": "marca.imagemCompartilhar",
+      "rotulo": "Imagem de compartilhamento (WhatsApp/Google)",
+      "tipo": "imagem",
+      "grupo": "marca",
+      "origem": {
+        "otica": "marca.imagemCompartilhar"
+      }
+    },
+    {
+      "chave": "contato.whatsapp",
+      "rotulo": "WhatsApp (só dígitos, com 55 + DDD)",
+      "tipo": "telefone",
+      "grupo": "contato",
+      "obrigatorio": true,
+      "ajuda": "O painel gera o link wa.me sozinho. A AlmeidasNet guarda o link pronto e a ótica guarda só os dígitos: aqui fica sempre só dígitos.",
+      "origem": {
+        "almeidasnet": "whatsapp (link wa.me)",
+        "otica": "contato.whatsapp"
+      }
+    },
+    {
+      "chave": "contato.whatsappExibicao",
+      "rotulo": "Como o número aparece escrito",
+      "tipo": "texto",
+      "grupo": "contato",
+      "origem": {
+        "almeidasnet": "whatsappExibicao",
+        "otica": "contato.whatsappExibicao"
+      }
+    },
+    {
+      "chave": "contato.mensagemPadrao",
+      "rotulo": "Mensagem padrão do WhatsApp",
+      "tipo": "longo",
+      "grupo": "contato",
+      "ajuda": "Use {nome} para inserir o nome da empresa",
+      "origem": {
+        "almeidasnet": "whatsappMensagemPadrao",
+        "otica": "mensagemPadrao"
+      }
+    },
+    {
+      "chave": "contato.telefone",
+      "rotulo": "Telefone",
+      "tipo": "telefone",
+      "grupo": "contato",
+      "origem": {
+        "almeidasnet": "telefone / telefoneLink"
+      }
+    },
+    {
+      "chave": "contato.cidade",
+      "rotulo": "Cidade",
+      "tipo": "texto",
+      "grupo": "contato",
+      "origem": {
+        "otica": "contato.cidade"
+      }
+    },
+    {
+      "chave": "contato.endereco",
+      "rotulo": "Endereço",
+      "tipo": "texto",
+      "grupo": "contato",
+      "origem": {
+        "almeidasnet": "endereco",
+        "otica": "contato.endereco"
+      }
+    },
+    {
+      "chave": "contato.mapaUrl",
+      "rotulo": "Link do Google Maps",
+      "tipo": "url",
+      "grupo": "contato",
+      "origem": {
+        "almeidasnet": "enderecoMapa",
+        "otica": "contato.mapaUrl"
+      }
+    },
+    {
+      "chave": "contato.horario",
+      "rotulo": "Horário de atendimento",
+      "tipo": "texto",
+      "grupo": "contato",
+      "origem": {
+        "otica": "contato.horario"
+      }
+    },
+    {
+      "chave": "contato.email",
+      "rotulo": "E-mail",
+      "tipo": "texto",
+      "grupo": "contato",
+      "origem": {
+        "otica": "contato.email"
+      }
+    },
+    {
+      "chave": "redes.instagram",
+      "rotulo": "Instagram",
+      "tipo": "url",
+      "grupo": "redes",
+      "ajuda": "Vazio = esconde o ícone",
+      "origem": {
+        "almeidasnet": "redesSociais.instagram",
+        "otica": "redesSociais.instagram"
+      }
+    },
+    {
+      "chave": "redes.facebook",
+      "rotulo": "Facebook",
+      "tipo": "url",
+      "grupo": "redes",
+      "origem": {
+        "almeidasnet": "redesSociais.facebook",
+        "otica": "redesSociais.facebook"
+      }
+    },
+    {
+      "chave": "redes.youtube",
+      "rotulo": "YouTube",
+      "tipo": "url",
+      "grupo": "redes",
+      "origem": {
+        "almeidasnet": "redesSociais.youtube"
+      }
+    },
+    {
+      "chave": "seo.dominio",
+      "rotulo": "Endereço do site (https://...)",
+      "tipo": "url",
+      "grupo": "seo",
+      "ajuda": "O painel gera robots.txt e sitemap.xml a partir deste valor",
+      "origem": {
+        "almeidasnet": "marca.dominio",
+        "otica": "marca.dominio"
+      }
+    },
+    {
+      "chave": "seo.googleAnalyticsId",
+      "rotulo": "Google Analytics (G-XXXX)",
+      "tipo": "texto",
+      "grupo": "seo",
+      "origem": {
+        "almeidasnet": "analytics.googleAnalyticsId",
+        "otica": "analytics.googleAnalyticsId"
+      }
+    },
+    {
+      "chave": "seo.metaPixelId",
+      "rotulo": "Meta Pixel",
+      "tipo": "texto",
+      "grupo": "seo",
+      "origem": {
+        "almeidasnet": "analytics.metaPixelId",
+        "otica": "analytics.metaPixelId"
+      }
+    },
+    {
+      "chave": "marca.imagemPadrao",
+      "rotulo": "Imagem padrão (usada quando um item fica sem foto)",
+      "tipo": "imagem",
+      "grupo": "marca",
+      "ajuda": "É o fallback: banners, cards e produtos sem imagem mostram esta."
+    },
+    {
+      "chave": "layout.menu",
+      "rotulo": "Itens do menu / navbar",
+      "tipo": "lista",
+      "grupo": "layout",
+      "campos": [
+        {
+          "chave": "texto",
+          "rotulo": "Texto",
+          "tipo": "texto"
+        },
+        {
+          "chave": "link",
+          "rotulo": "Link (#secao, página, URL ou whatsapp:mensagem)",
+          "tipo": "texto"
+        },
+        {
+          "chave": "visivel",
+          "rotulo": "Mostrar",
+          "tipo": "booleano",
+          "padrao": true
+        },
+        {
+          "chave": "botao",
+          "rotulo": "Mostrar como botão de destaque",
+          "tipo": "booleano"
+        }
+      ],
+      "ajuda": "Arraste para mudar a ordem."
+    },
+    {
+      "chave": "layout.navbarFixa",
+      "rotulo": "Navbar fixa no topo ao rolar",
+      "tipo": "booleano",
+      "grupo": "layout",
+      "padrao": true
+    },
+    {
+      "chave": "layout.secoes",
+      "rotulo": "Seções da página (ligar/desligar e ordem)",
+      "tipo": "ordem-secoes",
+      "grupo": "layout",
+      "ajuda": "As seções disponíveis vêm do campo \"secoes\" do schema de cada template. Cada uma pode ser ligada, desligada e reordenada, e abre o formulário do próprio conteúdo."
+    },
+    {
+      "chave": "layout.flutuantes",
+      "rotulo": "Botões flutuantes",
+      "tipo": "lista",
+      "grupo": "layout",
+      "campos": [
+        {
+          "chave": "tipo",
+          "rotulo": "Tipo",
+          "tipo": "escolha",
+          "opcoes": [
+            "whatsapp",
+            "telefone",
+            "instagram",
+            "menu-rapido",
+            "topo"
+          ]
+        },
+        {
+          "chave": "ativo",
+          "rotulo": "Mostrar",
+          "tipo": "booleano",
+          "padrao": true
+        },
+        {
+          "chave": "icone",
+          "rotulo": "Ícone",
+          "tipo": "icone"
+        },
+        {
+          "chave": "link",
+          "rotulo": "Link (vazio = usa o contato da marca)",
+          "tipo": "texto"
+        }
+      ]
+    },
+    {
+      "chave": "aparencia.modo",
+      "rotulo": "Modo de cores do site",
+      "tipo": "escolha",
+      "grupo": "aparencia",
+      "opcoes": [
+        "so-claro",
+        "so-escuro",
+        "claro-e-escuro"
+      ],
+      "padrao": "so-claro",
+      "ajuda": "Só aparece quando o template tem suportaModoEscuro: true. O modo escuro precisa existir no template (uma vez); depois cada site escolhe as cores dele."
+    }
+  ]
+}

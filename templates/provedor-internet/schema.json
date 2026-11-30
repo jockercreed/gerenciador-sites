@@ -1,0 +1,705 @@
+{
+  "id": "provedor-internet",
+  "versao": 1,
+  "baseadoEm": "almeidasnet-site (js/config.js + css/style.css)",
+  "descricao": "Template para provedor de internet: 3 páginas (residencial, empresas, eventos), planos com cálculo de combo, cobertura por CEP.",
+  "estende": "core",
+  "grupos": [
+    {
+      "id": "tema",
+      "rotulo": "Cores e fontes"
+    },
+    {
+      "id": "planos",
+      "rotulo": "Planos e valores"
+    },
+    {
+      "id": "home",
+      "rotulo": "Página inicial"
+    },
+    {
+      "id": "links",
+      "rotulo": "Links e apps do assinante"
+    },
+    {
+      "id": "paginas",
+      "rotulo": "Páginas extras"
+    },
+    {
+      "id": "cobertura",
+      "rotulo": "Cobertura por CEP"
+    }
+  ],
+  "icones": [
+    "wifi",
+    "bolt",
+    "gamepad",
+    "play",
+    "chat",
+    "video",
+    "headset",
+    "shield",
+    "check",
+    "phone",
+    "file",
+    "gauge",
+    "users",
+    "music",
+    "ball",
+    "book",
+    "smile",
+    "film",
+    "star"
+  ],
+  "campos": [
+    {
+      "chave": "tema.verde",
+      "rotulo": "Cor principal",
+      "tipo": "cor",
+      "grupo": "tema",
+      "padrao": "#2C9619",
+      "css": "--green"
+    },
+    {
+      "chave": "tema.verdeEscuro",
+      "rotulo": "Cor principal (barras com texto branco)",
+      "tipo": "cor",
+      "grupo": "tema",
+      "padrao": "#1F6C12",
+      "css": "--green-deep",
+      "ajuda": "Precisa de contraste 4.5:1 com branco"
+    },
+    {
+      "chave": "tema.verdeProfundo",
+      "rotulo": "Cor principal (fundos escuros)",
+      "tipo": "cor",
+      "grupo": "tema",
+      "padrao": "#164B0C",
+      "css": "--green-dark"
+    },
+    {
+      "chave": "tema.destaque",
+      "rotulo": "Cor de destaque (limão)",
+      "tipo": "cor",
+      "grupo": "tema",
+      "padrao": "#A6E825",
+      "css": "--lime"
+    },
+    {
+      "chave": "tema.botaoAssinante",
+      "rotulo": "Cor do botão Área do assinante",
+      "tipo": "cor",
+      "grupo": "tema",
+      "padrao": "#F08919",
+      "css": "--orange"
+    },
+    {
+      "chave": "tema.topbarBg",
+      "rotulo": "Fundo da barra superior (tema sazonal)",
+      "tipo": "cor",
+      "grupo": "tema",
+      "padrao": "#082B55",
+      "css": "--topbar-bg",
+      "config": "tema.topbarBg"
+    },
+    {
+      "chave": "tema.popupAccent",
+      "rotulo": "Cor de destaque do popup de entrada",
+      "tipo": "cor",
+      "grupo": "tema",
+      "padrao": "",
+      "css": "--gate-accent",
+      "config": "tema.popupAccent",
+      "ajuda": "Vazio = usa a cor principal escura"
+    },
+    {
+      "chave": "tema.fonteTitulo",
+      "rotulo": "Fonte dos títulos",
+      "tipo": "fonte",
+      "grupo": "tema",
+      "padrao": "Montserrat",
+      "css": "--font-display"
+    },
+    {
+      "chave": "tema.fonteTexto",
+      "rotulo": "Fonte dos textos",
+      "tipo": "fonte",
+      "grupo": "tema",
+      "padrao": "Figtree",
+      "css": "--font-body"
+    },
+    {
+      "chave": "planos",
+      "rotulo": "Planos",
+      "tipo": "lista",
+      "grupo": "planos",
+      "config": "planos",
+      "campos": [
+        {
+          "chave": "combo",
+          "rotulo": "Nome do combo",
+          "tipo": "texto"
+        },
+        {
+          "chave": "velocidade",
+          "rotulo": "Velocidade (número grande)",
+          "tipo": "texto"
+        },
+        {
+          "chave": "unidade",
+          "rotulo": "Unidade",
+          "tipo": "texto",
+          "padrao": "megas"
+        },
+        {
+          "chave": "destaque",
+          "rotulo": "Plano em destaque",
+          "tipo": "booleano"
+        },
+        {
+          "chave": "precoFinal",
+          "rotulo": "Valor COM fidelidade",
+          "tipo": "dinheiro",
+          "ajuda": "Vírgula nos centavos, sem R$"
+        },
+        {
+          "chave": "precoDe",
+          "rotulo": "Valor SEM fidelidade (riscado)",
+          "tipo": "dinheiro"
+        },
+        {
+          "chave": "incluso.legenda",
+          "rotulo": "Legenda dos apps inclusos",
+          "tipo": "texto"
+        },
+        {
+          "chave": "incluso.apps",
+          "rotulo": "Apps inclusos",
+          "tipo": "lista",
+          "campos": [
+            {
+              "chave": "nome",
+              "rotulo": "Nome",
+              "tipo": "texto"
+            },
+            {
+              "chave": "icone",
+              "rotulo": "Ícone 48x48",
+              "tipo": "imagem"
+            }
+          ]
+        },
+        {
+          "chave": "gratis.qtdEscolha",
+          "rotulo": "Quantos apps grátis o cliente escolhe",
+          "tipo": "numero"
+        },
+        {
+          "chave": "gratis.apps",
+          "rotulo": "Apps grátis para escolher",
+          "tipo": "lista",
+          "campos": [
+            {
+              "chave": "nome",
+              "rotulo": "Nome",
+              "tipo": "texto"
+            },
+            {
+              "chave": "icone",
+              "rotulo": "Ícone 48x48",
+              "tipo": "imagem"
+            }
+          ]
+        },
+        {
+          "chave": "premium.precoApartir",
+          "rotulo": "Valor de cada app premium",
+          "tipo": "dinheiro"
+        },
+        {
+          "chave": "premium.apps",
+          "rotulo": "Apps premium",
+          "tipo": "lista",
+          "campos": [
+            {
+              "chave": "nome",
+              "rotulo": "Nome",
+              "tipo": "texto"
+            },
+            {
+              "chave": "icone",
+              "rotulo": "Ícone 48x48",
+              "tipo": "imagem"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chave": "adicionais",
+      "rotulo": "Adicionais (telefonia, IP, mesh...)",
+      "tipo": "lista",
+      "grupo": "planos",
+      "config": "adicionais",
+      "campos": [
+        {
+          "chave": "id",
+          "rotulo": "ID interno",
+          "tipo": "texto"
+        },
+        {
+          "chave": "nome",
+          "rotulo": "Nome",
+          "tipo": "texto"
+        },
+        {
+          "chave": "detalhe",
+          "rotulo": "Texto de apoio",
+          "tipo": "texto"
+        },
+        {
+          "chave": "preco",
+          "rotulo": "Valor mensal",
+          "tipo": "dinheiro"
+        },
+        {
+          "chave": "tipo",
+          "rotulo": "Tipo",
+          "tipo": "escolha",
+          "opcoes": [
+            "toggle",
+            "quantidade"
+          ]
+        },
+        {
+          "chave": "max",
+          "rotulo": "Máximo (se quantidade)",
+          "tipo": "numero"
+        }
+      ]
+    },
+    {
+      "chave": "heroSlides",
+      "rotulo": "Banners do carrossel",
+      "tipo": "lista",
+      "grupo": "home",
+      "config": "heroSlides",
+      "campos": [
+        {
+          "chave": "arte",
+          "rotulo": "Desenho do painel",
+          "tipo": "escolha",
+          "opcoes": [
+            "wifi",
+            "velocidade",
+            "gamepad",
+            "headset"
+          ]
+        },
+        {
+          "chave": "numero",
+          "rotulo": "Número (\"auto\" = maior velocidade dos planos)",
+          "tipo": "texto"
+        },
+        {
+          "chave": "unidade",
+          "rotulo": "Unidade do número",
+          "tipo": "texto"
+        },
+        {
+          "chave": "tituloDestaque",
+          "rotulo": "Título em destaque",
+          "tipo": "texto"
+        },
+        {
+          "chave": "titulo",
+          "rotulo": "Título (uma linha por item)",
+          "tipo": "lista-texto"
+        },
+        {
+          "chave": "texto",
+          "rotulo": "Texto",
+          "tipo": "longo"
+        },
+        {
+          "chave": "botaoTexto",
+          "rotulo": "Texto do botão",
+          "tipo": "texto"
+        },
+        {
+          "chave": "botaoLink",
+          "rotulo": "Link do botão (#ancora, URL ou whatsapp:mensagem)",
+          "tipo": "texto"
+        },
+        {
+          "chave": "mostrarTelefone",
+          "rotulo": "Mostrar telefone",
+          "tipo": "booleano"
+        },
+        {
+          "chave": "chips",
+          "rotulo": "Ícones flutuantes",
+          "tipo": "lista-icone"
+        },
+        {
+          "chave": "foto",
+          "rotulo": "Foto recortada (900x1100, fundo transparente)",
+          "tipo": "imagem"
+        },
+        {
+          "chave": "alt",
+          "rotulo": "Descrição da foto",
+          "tipo": "texto"
+        }
+      ]
+    },
+    {
+      "chave": "beneficiosFaixa",
+      "rotulo": "Faixa de diferenciais",
+      "tipo": "lista",
+      "grupo": "home",
+      "config": "beneficiosFaixa",
+      "campos": [
+        {
+          "chave": "icone",
+          "rotulo": "Ícone",
+          "tipo": "icone"
+        },
+        {
+          "chave": "texto",
+          "rotulo": "Texto",
+          "tipo": "texto"
+        }
+      ]
+    },
+    {
+      "chave": "gamer",
+      "rotulo": "Seção Gamer",
+      "tipo": "objeto",
+      "grupo": "home",
+      "config": "gamer",
+      "modulo": true,
+      "campos": [
+        {
+          "chave": "ativo",
+          "rotulo": "Mostrar seção",
+          "tipo": "booleano"
+        },
+        {
+          "chave": "titulo",
+          "rotulo": "Título",
+          "tipo": "texto"
+        },
+        {
+          "chave": "texto",
+          "rotulo": "Texto",
+          "tipo": "longo"
+        },
+        {
+          "chave": "botao",
+          "rotulo": "Botão",
+          "tipo": "texto"
+        },
+        {
+          "chave": "numeros",
+          "rotulo": "Números",
+          "tipo": "lista",
+          "campos": [
+            {
+              "chave": "valor",
+              "rotulo": "Valor",
+              "tipo": "texto"
+            },
+            {
+              "chave": "legenda",
+              "rotulo": "Legenda",
+              "tipo": "texto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chave": "entretenimento",
+      "rotulo": "Seção Entretenimento",
+      "tipo": "objeto",
+      "grupo": "home",
+      "config": "entretenimento",
+      "campos": [
+        {
+          "chave": "titulo",
+          "rotulo": "Título",
+          "tipo": "texto"
+        },
+        {
+          "chave": "texto",
+          "rotulo": "Texto",
+          "tipo": "longo"
+        },
+        {
+          "chave": "velocidade",
+          "rotulo": "Velocidade da faixa (px/s, 0 = parada)",
+          "tipo": "numero"
+        },
+        {
+          "chave": "cards",
+          "rotulo": "Cards",
+          "tipo": "lista",
+          "campos": [
+            {
+              "chave": "titulo",
+              "rotulo": "Título",
+              "tipo": "texto"
+            },
+            {
+              "chave": "texto",
+              "rotulo": "Texto",
+              "tipo": "texto"
+            },
+            {
+              "chave": "icone",
+              "rotulo": "Ícone",
+              "tipo": "icone"
+            },
+            {
+              "chave": "imagem",
+              "rotulo": "Capa 600x720 (opcional)",
+              "tipo": "imagem"
+            },
+            {
+              "chave": "link",
+              "rotulo": "Link",
+              "tipo": "texto"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chave": "wifi6",
+      "rotulo": "Seção Wi-Fi 6",
+      "tipo": "objeto",
+      "grupo": "home",
+      "config": "wifi6",
+      "modulo": true,
+      "campos": [
+        {
+          "chave": "ativo",
+          "rotulo": "Mostrar seção",
+          "tipo": "booleano"
+        },
+        {
+          "chave": "titulo",
+          "rotulo": "Título",
+          "tipo": "texto"
+        },
+        {
+          "chave": "texto",
+          "rotulo": "Texto",
+          "tipo": "longo"
+        },
+        {
+          "chave": "botao",
+          "rotulo": "Botão",
+          "tipo": "texto"
+        },
+        {
+          "chave": "itens",
+          "rotulo": "Itens",
+          "tipo": "lista-texto"
+        }
+      ]
+    },
+    {
+      "chave": "depoimentos",
+      "rotulo": "Depoimentos",
+      "tipo": "lista",
+      "grupo": "home",
+      "config": "depoimentos",
+      "campos": [
+        {
+          "chave": "nome",
+          "rotulo": "Nome",
+          "tipo": "texto"
+        },
+        {
+          "chave": "perfil",
+          "rotulo": "Perfil",
+          "tipo": "texto"
+        },
+        {
+          "chave": "texto",
+          "rotulo": "Depoimento",
+          "tipo": "longo"
+        }
+      ]
+    },
+    {
+      "chave": "menuRapido",
+      "rotulo": "Menu rápido flutuante (residencial)",
+      "tipo": "lista",
+      "grupo": "home",
+      "config": "menuRapido",
+      "campos": [
+        {
+          "chave": "texto",
+          "rotulo": "Texto",
+          "tipo": "texto"
+        },
+        {
+          "chave": "link",
+          "rotulo": "Link",
+          "tipo": "texto"
+        },
+        {
+          "chave": "icone",
+          "rotulo": "Ícone",
+          "tipo": "icone"
+        }
+      ]
+    },
+    {
+      "chave": "bairrosAtendidos",
+      "rotulo": "Bairros atendidos",
+      "tipo": "lista-texto",
+      "grupo": "home",
+      "config": "bairrosAtendidos"
+    },
+    {
+      "chave": "links.centralAssinante",
+      "rotulo": "Central do assinante",
+      "tipo": "url",
+      "grupo": "links",
+      "config": "centralAssinante"
+    },
+    {
+      "chave": "links.segundaViaFatura",
+      "rotulo": "Segunda via da fatura",
+      "tipo": "url",
+      "grupo": "links",
+      "config": "segundaViaFatura"
+    },
+    {
+      "chave": "links.appIphone",
+      "rotulo": "App iPhone",
+      "tipo": "url",
+      "grupo": "links",
+      "config": "appIphone"
+    },
+    {
+      "chave": "links.appAndroid",
+      "rotulo": "App Android",
+      "tipo": "url",
+      "grupo": "links",
+      "config": "appAndroid"
+    },
+    {
+      "chave": "links.testeDeVelocidade",
+      "rotulo": "Teste de velocidade",
+      "tipo": "url",
+      "grupo": "links",
+      "config": "testeDeVelocidade"
+    },
+    {
+      "chave": "links.contratoServico",
+      "rotulo": "Contrato (PDF). Vazio = esconde",
+      "tipo": "url",
+      "grupo": "links",
+      "config": "contratoServico"
+    },
+    {
+      "chave": "popupIndiqueGanhe",
+      "rotulo": "Popup Indique e ganhe",
+      "tipo": "objeto",
+      "grupo": "paginas",
+      "config": "popupIndiqueGanhe",
+      "modulo": true,
+      "detalhar": true
+    },
+    {
+      "chave": "popupPublico",
+      "rotulo": "Popup de entrada (residencial/empresa/evento)",
+      "tipo": "objeto",
+      "grupo": "paginas",
+      "config": "popupPublico",
+      "modulo": true,
+      "detalhar": true
+    },
+    {
+      "chave": "paginaEmpresas",
+      "rotulo": "Página Para sua empresa",
+      "tipo": "objeto",
+      "grupo": "paginas",
+      "config": "paginaEmpresas",
+      "modulo": true,
+      "detalhar": true
+    },
+    {
+      "chave": "paginaEventos",
+      "rotulo": "Página Internet para eventos",
+      "tipo": "objeto",
+      "grupo": "paginas",
+      "config": "paginaEventos",
+      "modulo": true,
+      "detalhar": true
+    },
+    {
+      "chave": "cobertura.ceps",
+      "rotulo": "Base de CEPs atendidos (agrupada por bairro)",
+      "tipo": "dados-importados",
+      "grupo": "cobertura",
+      "arquivo": "js/cobertura.js",
+      "importador": "scripts/gerar-cobertura.py",
+      "ajuda": "Hoje é gerada por script a partir de CSV. No painel vira upload de CSV com o mesmo tratamento (só CEP e bairro, sem ruas nem dados de clientes)."
+    }
+  ],
+  "observacoes": [
+    "Campos com detalhar:true são objetos grandes (popups e páginas extras). Na migração, cada um vira um bloco com seus próprios campos, no mesmo padrão de gamer/wifi6.",
+    "O site atual usa window.ALMEIDASNET_CONFIG. No modelo novo o nome do global deixa de importar: o painel injeta window.SITE_CONFIG com tudo já resolvido.",
+    "suportaModoEscuro=false: conferi style.css e main.js e não há prefers-color-scheme nem data-theme. Para ligar, o template precisa ganhar um conjunto de variáveis escuras (uma vez); depois todo site desse template ganha a opção.",
+    "secoes vêm dos ids reais do index.html. Os cards de depoimentos ficam dentro de quem-somos; o rodapé (onde-estamos) é fixo."
+  ],
+  "suportaModoEscuro": false,
+  "secoes": [
+    {
+      "id": "inicio",
+      "rotulo": "Carrossel (início)"
+    },
+    {
+      "id": "atendimento",
+      "rotulo": "Como podemos te atender hoje?"
+    },
+    {
+      "id": "planos",
+      "rotulo": "Planos"
+    },
+    {
+      "id": "cobertura",
+      "rotulo": "Consulte cobertura"
+    },
+    {
+      "id": "gamer",
+      "rotulo": "Gamer"
+    },
+    {
+      "id": "entretenimento",
+      "rotulo": "Entretenimento"
+    },
+    {
+      "id": "wifi6",
+      "rotulo": "Wi-Fi 6"
+    },
+    {
+      "id": "quem-somos",
+      "rotulo": "Quem somos + depoimentos"
+    },
+    {
+      "id": "faq",
+      "rotulo": "Perguntas frequentes"
+    },
+    {
+      "id": "app",
+      "rotulo": "Aplicativo"
+    }
+  ]
+}
