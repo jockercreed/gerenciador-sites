@@ -113,11 +113,12 @@
       "tipo": "telefone",
       "grupo": "contato",
       "obrigatorio": true,
-      "ajuda": "O painel gera o link wa.me sozinho. A AlmeidasNet guarda o link pronto e a ótica guarda só os dígitos: aqui fica sempre só dígitos.",
+      "ajuda": "Só números, com 55 + DDD (ex.: 5571999999999). O link do WhatsApp é gerado sozinho.",
       "origem": {
         "almeidasnet": "whatsapp (link wa.me)",
         "otica": "contato.whatsapp"
-      }
+      },
+      "somenteDigitos": true
     },
     {
       "chave": "contato.whatsappExibicao",
@@ -147,6 +148,16 @@
       "grupo": "contato",
       "origem": {
         "almeidasnet": "telefone / telefoneLink"
+      }
+    },
+    {
+      "chave": "contato.telefoneLink",
+      "rotulo": "Link de ligação (tel:...)",
+      "tipo": "texto",
+      "grupo": "contato",
+      "ajuda": "Número que o botão Ligar realmente disca, no formato tel:+5571999999999. Vazio = gerado a partir do telefone acima.",
+      "origem": {
+        "almeidasnet": "telefoneLink"
       }
     },
     {

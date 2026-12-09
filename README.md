@@ -1,75 +1,99 @@
-# Gerenciador de sites — app (etapa 2)
+# Gerenciador de sites — app (etapas 2 e 3)
 
-App Next.js que serve vários sites a partir de um único projeto:
+App Next.js que serve vários sites a partir de um único projeto e traz o **painel** para editá-los:
 o **template** (HTML/CSS/JS) vem do disco e os **valores** (marca, contato, planos, cores...) vêm do Supabase.
-Esta etapa serve o site da AlmeidasNet. O painel de edição é a etapa 3.
 
 Requisitos: Node 20.6 ou superior.
 
+## Variáveis de ambiente (`.env.local` e Vercel)
+
+| Variável | O que é |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | URL do projeto Supabase da plataforma |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | chave **pública** (anon/publishable). O painel a usa no navegador |
+| `SUPABASE_SERVICE_ROLE_KEY` | chave **secreta**. Só no servidor. Nunca no chat nem no navegador |
+| `PREVIA_SECRET` | opcional: segredo dos links de prévia. Vazio = usa a chave secreta |
+| `SITE_PADRAO` | site mostrado quando o domínio não está cadastrado (ex.: `almeidasnet`) |
+| `PERMITIR_PREVIA` | `1` só em desenvolvimento; em produção `0` |
+
+As variáveis `NEXT_PUBLIC_*` entram no código **na hora do build**. Na Vercel, cadastre-as **antes** do primeiro deploy; se cadastrar depois, faça um novo deploy.
+
 ## Passo a passo
 
-### 1. Banco (projeto `gerente-sites`)
-No SQL Editor, nesta ordem (o primeiro você já rodou):
-1. `supabase/schema.sql`
-2. `supabase/02_clientes_pedidos.sql`
+### 1. Banco
+No SQL Editor do projeto da plataforma, nesta ordem: `supabase/schema.sql` e `supabase/02_clientes_pedidos.sql`.
+Crie seu usuário em Authentication → Users e torne-o administrador:
+```sql
+insert into platform_admins (user_id) select id from auth.users where email = 'SEU_EMAIL_AQUI';
+```
 
-Se aparecer o aviso de "operações destrutivas", confirme (são `drop ... if exists`).
-
-### 2. Chaves
-Supabase → Project Settings → API. Copie `.env.example` para `.env.local` e preencha
-`NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`.
-A `service_role` é secreta: só no `.env.local` e na Vercel. Nunca no chat, nunca no navegador.
-
-### 3. Instalar
+### 2. Instalar e importar a AlmeidasNet
 ```powershell
 npm install
+node --env-file=.env.local scripts/seed-almeidasnet.mjs --origem "C:\caminho\almeidasnet" --slug almeidasnet
 ```
 
-### 4. Importar o site da AlmeidasNet
-Aponte `--origem` para a pasta `almeidasnet` do site original (a que tem `js\config.js`, `images\` e `js\cobertura.js`):
+### 3. Atualizar os schemas no banco
+Rode sempre que um `schema.json` (ou o do núcleo) mudar:
 ```powershell
-node --env-file=.env.local scripts/seed-almeidasnet.mjs --origem "C:\caminho\almeidasnet" --slug almeidasnet --dominio www.almeidasnet.com.br
+node --env-file=.env.local scripts/sincronizar-templates.mjs
 ```
-O script confere que a conversão do `config.js` não perde nada, grava os valores no banco e envia imagens e a base de CEPs para o Storage.
-Pode rodar de novo sem duplicar. Não publica o site (use `--publicar` para publicar).
 
-### 5. Ver funcionando
+### 4. Usar
 ```powershell
 npm run dev
 ```
-Abra `http://localhost:3000/?site=almeidasnet` (precisa de `PERMITIR_PREVIA=1` no `.env.local`).
-Confira: logo e imagens aparecem, planos, carrossel, consulta de CEP, páginas Empresas e Eventos.
+- Site: `http://localhost:3000/?site=almeidasnet` (com `PERMITIR_PREVIA=1`)
+- Painel: `http://localhost:3000/painel` (entre com o e-mail e a senha do Authentication)
 
-### 6. Publicar
-No SQL Editor: `update sites set publicado = true where slug = 'almeidasnet';`
+### 5. Publicar
+Pelo painel (botão Publicar) ou: `update sites set publicado = true where slug = 'almeidasnet';`
 
-### 7. Vercel
-Importe o repositório, cadastre as 4 variáveis do `.env.example` (em produção deixe `PERMITIR_PREVIA=0`) e faça o deploy.
-Para um domínio próprio, cadastre-o em `site_domains` (o seed faz isso com `--dominio`) e aponte o DNS para a Vercel.
+### 6. Vercel
+Importe o repositório, cadastre as variáveis (com `PERMITIR_PREVIA=0`) e faça o deploy.
+Para domínio próprio, cadastre-o em `site_domains` e aponte o DNS para a Vercel.
 
-## Como funciona
-- `app/[[...caminho]]/route.js` recebe toda requisição; `lib/servir.js` decide o que responder.
-- O site é descoberto pelo **domínio** (`site_domains`). Se o domínio não estiver cadastrado, usa `SITE_PADRAO`.
-- `/js/config.js` é gerado do banco no formato que o `main.js` espera (`templates/provedor-internet/adapter.js`).
-- `/images/*` e `/js/cobertura.js` são arquivos do site e vêm do Storage (`sites-assets/<site_id>/...`).
-- Cores do tema (campos do schema com `"css"`) viram variáveis CSS injetadas no HTML. Só aceita cores hexadecimais.
-- `robots.txt` e `sitemap.xml` são gerados com o domínio do site.
-- `template.json`, `schema.json` e `adapter.js` nunca são servidos.
-- Site não publicado responde 404, exceto com `PERMITIR_PREVIA=1` e `?site=slug`.
+## O painel (`/painel`)
+- Login por e-mail e senha (Supabase Auth). Quem pode ver e editar o quê é decidido pelas regras RLS do banco, não pelo código do painel.
+- **Sites**: cartões com Editar, Prévia, **Duplicar** e Publicar/Despublicar.
+- **Duplicar site** (botão no cartão, no topo do editor e "Novo site a partir de um existente"): cria um site novo com os **mesmos textos, planos, cores e imagens** do original. Informe só o nome (o endereço interno é sugerido).
+  - O clone nasce como **rascunho** e abre direto no editor.
+  - Imagens são copiadas para a pasta do clone; os endereços das imagens enviadas pelo painel passam a apontar para lá (o clone não depende do original).
+  - O **domínio não é copiado** (o campo "Endereço do site" do clone vem vazio): configure o do novo site.
+  - Só o administrador da plataforma pode duplicar. Se algo falhar no meio, o sistema desfaz e não deixa site pela metade.
+  - Na Vercel, a duplicação pode levar alguns segundos (limite de 60 s por operação).
+- **Editor visual** (botão Editar): a lateral tem os campos e, ao lado, a página do site **ao vivo**.
+  - O que você digita aparece na página em instantes, **antes de salvar**.
+  - **Clique numa área da página** (planos, banners, cabeçalho, rodapé...) e a lateral abre e destaca o campo daquela área.
+  - A prévia do computador é mostrada numa largura de 1600 px, **reduzida para caber** (o indicador de zoom aparece no canto), então o site sempre aparece na versão de computador, mesmo em notebook ou com zoom do Windows. Recolher a lateral aumenta a prévia.
+  - Botões de **computador / tablet / celular**; seletor de página (Início, Empresas, Eventos); clicar num link da prévia também troca de página.
+  - **Busca** de campos no topo da lateral; seções com ícone e contagem; listas recolhidas (cada item abre para editar, com ↑ ↓ e remover).
+  - Cores com "Restaurar padrão"; imagens enviadas para o Storage em `<site_id>/uploads/` (máx. 5 MB).
+  - **Ctrl+S** salva.
+- **Salvar rascunho / Publicar alterações**: em site não publicado, salvar só guarda. Em site **já publicado**, o botão vira "Publicar alterações" e o que for salvo vai para o público (pode levar alguns minutos por causa do cache).
+- O botão com o olho abre a prévia em outra aba (link assinado de 30 min, mostra só o que já foi **salvo**).
+- Na prévia, os links não navegam e os popups de primeira visita ficam desligados (só na prévia; o site público não muda).
 
-## O que foi testado e o que não foi
-Testado (build + servidor local com dados de teste): todas as rotas, troca de domínio e de cor, bloqueio de caminhos fora da pasta, descarte de cor maliciosa, 404 para site não publicado, conversão do `config.js` ida e volta sem perda. As regras de segurança do SQL passaram em 30 testes num Postgres local.
+## Como funciona o site
+- `app/[[...caminho]]/route.js` recebe toda requisição; `lib/servir.js` decide a resposta.
+- O site é descoberto pelo **domínio** (`site_domains`); sem domínio cadastrado, usa `SITE_PADRAO`.
+- `/js/config.js` é gerado do banco no formato que o `main.js` espera (`templates/<id>/adapter.js`).
+- `/images/*` e `/js/cobertura.js` vêm do Storage (`sites-assets/<site_id>/...`).
+- Cores do tema viram variáveis CSS (só hexadecimal é aceito). `robots.txt` e `sitemap.xml` são gerados.
+- `template.json`, `schema.json` e `adapter.js` nunca são servidos. Site não publicado responde 404.
 
-**Não testado:** leitura e envio a um Supabase real (o `seed` e a camada `lib/dados.js` só rodaram contra dados de teste), e o deploy na Vercel (a inclusão da pasta `templates` no pacote usa `outputFileTracingIncludes`). Se algo falhar nesses pontos, mande a mensagem de erro.
+## Testado e não testado
+Testado: build; 17 testes de funções (token de prévia, caminhos, duplicação); e um teste de ponta a ponta num **navegador real (Chrome headless)** contra um Supabase **simulado**, com 40 verificações: login, lista, editor, edição ao vivo sem salvar, cor, busca, clique na página abrindo o campo certo, itens de lista, celular e tablet, trocar de página, upload, Ctrl+S, publicar, telas de 1280 e 1024 px, e **duplicar** (nome sugerido, endereço repetido recusado, clone como rascunho, valores, cores e planos copiados, domínio limpo, imagens copiadas e endereços reescritos).
+**Não testado:** a mesma sequência contra o **Supabase real** (regras RLS, Storage de verdade) e o deploy na Vercel. Se algo falhar, mande a mensagem de erro ou um print.
 
-## Pendências conhecidas do template da AlmeidasNet
-- `<title>` e descrição das páginas HTML ainda são fixos no arquivo (não vêm do banco).
-- Fontes (Google Fonts) estão fixas no HTML; o campo de fonte do schema ainda não tem efeito.
-- Blocos grandes (popups, páginas Empresas/Eventos) já funcionam, mas ainda sem formulário próprio no schema.
-- Chaves `downdetector`, `menuRapidoEmpresas` e `menuRapidoEventos` do `config.js` passam direto, mas não estão descritas no schema.
+## Ainda não existe
+Cadastrar domínio pelo painel e criar site a partir de um template em branco, editar o menu, a ordem das seções e os botões flutuantes, modo escuro, exportar .zip e commit no GitHub.
+Pendências do template: `<title>` e descrição das páginas são fixos no HTML; o campo de fonte ainda não tem efeito.
 
-## Recomendado depois
-Limitar tamanho e tipo de arquivo do bucket de imagens:
+## Segurança
+- Dê o papel de editor só a pessoas de confiança: textos e JSON avançado vão para o site público.
+- O `/painel` responde em qualquer domínio dos sites, mas exige login.
+- Recomendado: limitar tamanho e tipo de arquivo do bucket:
 ```sql
 update storage.buckets
 set file_size_limit = 5242880,

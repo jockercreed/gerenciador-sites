@@ -5,10 +5,28 @@
   "entrada": "index.html",
   "configGlobal": "ALMEIDASNET_CONFIG",
   "dominioOriginal": "https://www.almeidasnet.com.br",
-  "arquivosDoSite": ["images/", "js/cobertura.js"],
+  "arquivosDoSite": [
+    "images/",
+    "js/cobertura.js"
+  ],
   "sitemap": [
-    { "caminho": "", "prioridade": "1.0" },
-    { "caminho": "empresas.html", "prioridade": "0.8" },
-    { "caminho": "eventos.html", "prioridade": "0.8" }
+    {
+      "caminho": "",
+      "prioridade": "1.0"
+    },
+    {
+      "caminho": "empresas.html",
+      "prioridade": "0.8"
+    },
+    {
+      "caminho": "eventos.html",
+      "prioridade": "0.8"
+    }
+  ],
+  "paginas": [
+    "index.html",
+    "empresas.html",
+    "eventos.html",
+    "privacidade.html"
   ]
 }

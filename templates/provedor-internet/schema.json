@@ -650,7 +650,7 @@
       "grupo": "cobertura",
       "arquivo": "js/cobertura.js",
       "importador": "scripts/gerar-cobertura.py",
-      "ajuda": "Hoje é gerada por script a partir de CSV. No painel vira upload de CSV com o mesmo tratamento (só CEP e bairro, sem ruas nem dados de clientes)."
+      "ajuda": "A base de CEPs atendidos ainda não pode ser editada pelo painel. Para atualizar, fale com quem mantém o sistema."
     }
   ],
   "observacoes": [
@@ -701,5 +701,104 @@
       "id": "app",
       "rotulo": "Aplicativo"
     }
-  ]
+  ],
+  "gruposCore": [
+    "marca",
+    "contato",
+    "redes",
+    "seo"
+  ],
+  "paginasPrevia": [
+    {
+      "arquivo": "index.html",
+      "rotulo": "Início"
+    },
+    {
+      "arquivo": "empresas.html",
+      "rotulo": "Para sua empresa"
+    },
+    {
+      "arquivo": "eventos.html",
+      "rotulo": "Internet para eventos"
+    }
+  ],
+  "editor": {
+    "areas": [
+      {
+        "seletor": ".topbar",
+        "campo": "marca.logo"
+      },
+      {
+        "seletor": "#inicio",
+        "campo": "heroSlides",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": ".strip",
+        "campo": "beneficiosFaixa",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": "#planos",
+        "campo": "planos",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": "#cobertura",
+        "campo": "bairrosAtendidos",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": "#gamer",
+        "campo": "gamer",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": "#entretenimento",
+        "campo": "entretenimento",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": "#wifi6",
+        "campo": "wifi6",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": "#quem-somos",
+        "campo": "depoimentos",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": "#app",
+        "campo": "appIphone",
+        "pagina": "index.html"
+      },
+      {
+        "seletor": "main",
+        "campo": "paginaEmpresas",
+        "pagina": "empresas.html"
+      },
+      {
+        "seletor": "main",
+        "campo": "paginaEventos",
+        "pagina": "eventos.html"
+      },
+      {
+        "seletor": ".site-footer",
+        "campo": "contato.endereco"
+      },
+      {
+        "seletor": ".floating-actions",
+        "campo": "menuRapido"
+      }
+    ],
+    "silenciar": {
+      "local": {
+        "almeidasnet_publico_visto_em": "$agora"
+      },
+      "session": {
+        "almeidasnet_popup_visto": "1"
+      }
+    }
+  }
 }
